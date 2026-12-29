@@ -48,11 +48,20 @@ TARGET_LOCATIONS = [
 ]
 
 
+def _normalize_postgres_url(url: str) -> str:
+    """Ensure postgres:// and postgresql:// URLs explicitly use the psycopg2 driver."""
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg2://" + url[len("postgres://") :]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg2://" + url[len("postgresql://") :]
+    return url
+
+
 def get_database_url() -> str:
     """Return the PostgreSQL SQLAlchemy connection URL from environment variables."""
     explicit_url = os.getenv("DATABASE_URL", "").strip()
     if explicit_url:
-        return explicit_url
+        return _normalize_postgres_url(explicit_url)
 
     host = os.getenv("DB_HOST", "localhost")
     port = os.getenv("DB_PORT", "5432")

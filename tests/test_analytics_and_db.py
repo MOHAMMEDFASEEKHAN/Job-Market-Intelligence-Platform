@@ -57,3 +57,16 @@ def test_db_connection_failure_returns_graceful_status(monkeypatch):
 def test_streamlit_entrypoint_compiles():
     app_source = Path("app.py").read_text(encoding="utf-8")
     compile(app_source, "app.py", "exec")
+
+
+def test_get_database_url_normalizes_schemes(monkeypatch):
+    from config.settings import get_database_url
+
+    monkeypatch.setenv("DATABASE_URL", "postgres://user:pass@ep-demo.neon.tech/neondb?sslmode=require")
+    assert get_database_url() == "postgresql+psycopg2://user:pass@ep-demo.neon.tech/neondb?sslmode=require"
+
+    monkeypatch.setenv("DATABASE_URL", "postgresql://user:pass@ep-demo.neon.tech/neondb?sslmode=require")
+    assert get_database_url() == "postgresql+psycopg2://user:pass@ep-demo.neon.tech/neondb?sslmode=require"
+
+    monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg2://user:pass@localhost:5432/db")
+    assert get_database_url() == "postgresql+psycopg2://user:pass@localhost:5432/db"
