@@ -1,0 +1,17 @@
+# Core Data & Numerical Processing
+pandas>=2.2.3
+numpy>=2.1.0
+
+# Database (PostgreSQL + ORM/SQL)
+SQLAlchemy>=2.0.36
+psycopg2-binary>=2.9.10
+
+# Configuration & Environment
+python-dotenv>=1.0.1
+
+# Dashboard & Interactive Visualization
+streamlit>=1.40.0
+plotly>=5.24.0
+
+# Testing
+pytest>=8.3.0
